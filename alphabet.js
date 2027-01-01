@@ -16,15 +16,15 @@ solution: "The selected letters are L, A, R and I. LIAR and RAIL are both meanin
 ];
 function startAlphabetTestAgain() {
 sessionStorage.setItem("lakshman_previous_app_page", "home");
-startFreshRetest("Alphabet", alphabetQuestions);
+startFreshRetest("Alphabet Number Series", alphabetQuestions);
 }
 
 document.addEventListener("DOMContentLoaded", function() {
 const source = document.querySelector('[data-result-subject="Mirror Image"]');
 if (!source) return;
 const section = source.cloneNode(true);
-section.setAttribute("data-result-subject", "Alphabet");
-section.innerHTML = section.innerHTML.replaceAll("Mirror Image", "Alphabet").replaceAll("mirrorImage", "alphabet").replaceAll("MirrorImage", "Alphabet");
+section.setAttribute("data-result-subject", "Alphabet Number Series");
+section.innerHTML = section.innerHTML.replaceAll("Mirror Image", "Alphabet Number Series").replaceAll("mirrorImage", "alphabet").replaceAll("MirrorImage", "Alphabet");
 source.before(section);
 const originalRender = renderTestResults;
 renderTestResults = function() { originalRender(); renderAlphabetResult(section); };
@@ -32,7 +32,7 @@ renderTestResults();
 });
 
 function renderAlphabetResult(section) {
-const records = getTestHistory().map((item, index) => ({item, index})).filter(r => String(r.item.subject || "").trim().toLowerCase() === "alphabet");
+const records = getTestHistory().map((item, index) => ({item, index})).filter(r => ["alphabet", "alphabet number series"].includes(String(r.item.subject || "").trim().toLowerCase()));
 const scores = records.map(r => Number(r.item.score) || 0);
 const set = (id, value) => { const el = section.querySelector("#alphabet" + id); if (el) el.textContent = value; };
 set("TotalTests", records.length);
@@ -44,7 +44,7 @@ set("LatestScore", latest ? (Number(latest.item.score) || 0) + "/" + (Number(lat
 const body = section.querySelector("#alphabetHistoryBody");
 if (!body) return;
 body.replaceChildren();
-if (!records.length) body.innerHTML = '<tr><td colspan="7" class="history-empty">No Alphabet tests attempted yet.</td></tr>';
+if (!records.length) body.innerHTML = '<tr><td colspan="7" class="history-empty">No Alphabet Number Series tests attempted yet.</td></tr>';
 records.forEach(({item, index}, i) => {
 const row = body.insertRow();
 [i + 1, item.date || "-", item.time || "-", item.month || "-", item.year || "-", (Number(item.score) || 0) + "/" + (Number(item.total) || alphabetQuestions.length)].forEach(v => { row.insertCell().textContent = v; });
