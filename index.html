@@ -4801,6 +4801,55 @@ body:has(#test[style*="display:block"]){
 </section>
 
 <div class="container">
+<div class="section-finder"><label for="sectionSearch">Find a section</label><div class="section-search-wrap"><input id="sectionSearch" type="search" placeholder="Search sections or subjects" autocomplete="off" aria-controls="sectionSearchResults"><div id="sectionSearchResults" class="section-search-results" hidden></div></div></div>
+<style>
+.section-finder{max-width:600px;margin:0 auto 32px;color:#8b1919;font-weight:700}
+.section-search-wrap{position:relative;margin-top:8px}
+#sectionSearch{box-sizing:border-box;width:100%;padding:13px 16px;border:2px solid #b65b52;border-radius:12px;background:white;font:inherit;color:#333}
+.section-search-results{position:absolute;z-index:30;left:0;right:0;max-height:280px;overflow:auto;background:white;border-radius:12px;box-shadow:0 5px 16px #0003}
+.section-search-results button{display:block;width:100%;padding:12px 16px;border:0;border-bottom:1px solid #eee;background:white;color:#333;text-align:left;cursor:pointer;font:inherit}
+.section-search-results button:hover,.section-search-results button:focus-visible{background:#fff1ec}
+.section-search-results p{padding:12px 16px;margin:0;color:#555}
+.grid>.card,h2.title{scroll-margin-top:110px}
+.section-found{outline:3px solid #d67b48;outline-offset:4px}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("sectionSearch");
+  const results = document.getElementById("sectionSearchResults");
+  const finder = input.closest(".section-finder");
+  function renderSections() {
+    const query = input.value.trim().toLowerCase();
+    results.replaceChildren();
+    results.hidden = !query;
+    if (!query) return;
+    finder.closest(".container").querySelectorAll("h2.title, .grid > .card").forEach(node => {
+      const label = (node.matches(".card") ? node.querySelector("h2, h3")?.textContent : node.textContent)?.trim();
+      if (!label || !label.toLowerCase().includes(query)) return;
+      const button = document.createElement("button");
+      button.type = "button"; button.textContent = label;
+      button.onclick = () => {
+        results.hidden = true;
+        node.scrollIntoView({behavior: "smooth", block: "start"});
+        node.classList.add("section-found");
+        setTimeout(() => node.classList.remove("section-found"), 2500);
+      };
+      results.append(button);
+    });
+    if (!results.children.length) results.innerHTML = "<p>No matching sections found.</p>";
+  }
+  input.oninput = renderSections;
+  input.onfocus = renderSections;
+  input.onkeydown = e => {
+    if (e.key === "Escape") results.hidden = true;
+    if (e.key === "Enter" && !results.hidden) {
+      e.preventDefault();
+      results.querySelector("button")?.click();
+    }
+  };
+  document.addEventListener("click", e => { if (!finder.contains(e.target)) results.hidden = true; });
+});
+</script>
 <h2 class="title">📚 Quantitative Aptitude</h2>
 <div class="grid">
 <div class="card">
