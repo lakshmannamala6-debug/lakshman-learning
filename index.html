@@ -36106,6 +36106,20 @@ void main() {
 })();
 
 </script>
+<style>
+/* Button interaction feedback */
+:where(button, input[type="button"], input[type="submit"], input[type="reset"]) { transition: filter .16s ease, box-shadow .16s ease, translate .16s ease; }
+@media (hover: hover) {
+:is(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):not([aria-disabled="true"]):hover { filter: brightness(.92); translate: 0 -1px; box-shadow: 0 5px 12px rgba(90, 20, 15, .22); }
+}
+:is(button, input[type="button"], input[type="submit"], input[type="reset"]):not(:disabled):not([aria-disabled="true"]):active { filter: brightness(.84); translate: 0 1px; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .24); }
+:is(button, input[type="button"], input[type="submit"], input[type="reset"]):focus-visible { outline: 3px solid #b13b22; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+:where(button, input[type=button], input[type=submit], input[type=reset]) { transition: none !important; }
+:where(button, input[type=button], input[type=submit], input[type=reset]):is(:hover, :active) { translate: none !important; }
+}
+</style>
+
 </body>
 
 <!-- ACTIVE VOICE & PASSIVE VOICE Q1 IMAGE-DATA INTEGRATION
